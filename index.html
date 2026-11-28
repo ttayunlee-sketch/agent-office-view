@@ -152,19 +152,19 @@ img.px,canvas{image-rendering:pixelated;image-rendering:crisp-edges}
 /* ================= отделы и люди ================= */
 const FLOOR={id:'fullsell',depts:[
  {id:'direction',name:'Дирекция',color:'#9B7BFF',floor:'carpet',fc:'#33508F',about:'План дня и задачи всем отделам',agents:[
-  ['fs-director','Директор',1,'Пак Джун-хо','m']]},
+  ['fs-director','Директор',1,'Пак Джун-хо','m','Директор']]},
  {id:'analytics',name:'Аналитика',color:'#3DDC97',floor:'wood',fc:'#9A6A3E',deco:'chart',about:'Продажи, воронка, остатки',agents:[
-  ['fs-head-analytics','Руководитель',1,'Ким Со-ён','f'],['fs-analyst','Аналитик',0,'Ли Мин-хо','m'],['fs-stock','Остатки',0,'Чон Ю-на','f']]},
+  ['fs-head-analytics','Руководитель аналитики',1,'Ким Со-ён','f','Рук. аналитики'],['fs-analyst','Аналитик',0,'Ли Мин-хо','m','Аналитик'],['fs-stock','Менеджер остатков',0,'Чон Ю-на','f','Остатки']]},
  {id:'uzum-promo',name:'Продвижение Uzum',color:'#4DA3FF',floor:'wood',fc:'#A5713F',deco:'board',about:'Акции, бусты, SEO, отзывы',agents:[
-  ['fs-head-promo','Руководитель',1,'Хан Со-хи','f'],['fs-promo','Акции',0,'Чхве Ён-у','m'],['fs-seo','SEO',0,'Юн Ха-ын','f'],['fs-reviews','Отзывы',0,'Кан Ми-рэ','f']]},
+  ['fs-head-promo','Руководитель продвижения',1,'Хан Со-хи','f','Рук. продвижения'],['fs-promo','Менеджер акций и бустов',0,'Чхве Ён-у','m','Акции и бусты'],['fs-seo','SEO-специалист',0,'Юн Ха-ын','f','SEO'],['fs-reviews','Менеджер отзывов',0,'Кан Ми-рэ','f','Отзывы']]},
  {id:'design',name:'Дизайн и карточки',color:'#FF5CA8',floor:'wood',fc:'#B98A5A',deco:'mood',about:'Фото, карточки Uzum, загрузка, креативы',agents:[
-  ['fs-art-director','Арт-директор',1,'Со Тэ-ян','m'],['fs-photo-editor','Фото',0,'Шин Ю-ри','f'],['fs-card-designer','Карточки',0,'Пэ Су-джи','f'],['fs-card-uploader','Загрузка',0,'О Сон-хун','m'],['fs-creative-designer','Креативы',0,'Нам Джи-хёк','m']]},
+  ['fs-art-director','Арт-директор',1,'Со Тэ-ян','m','Арт-директор'],['fs-photo-editor','Фоторедактор',0,'Шин Ю-ри','f','Фоторедактор'],['fs-card-designer','Дизайнер карточек',0,'Пэ Су-джи','f','Дизайнер'],['fs-card-uploader','Загрузчик карточек',0,'О Сон-хун','m','Загрузчик'],['fs-creative-designer','Дизайнер креативов',0,'Нам Джи-хёк','m','Креативщик']]},
  {id:'smm',name:'Instagram FullSell',color:'#FFB547',floor:'wood',fc:'#9C6B43',deco:'insta',about:'Посты, Reels и сторис @fullsell.uz',agents:[
-  ['fs-head-smm','Руководитель',1,'Ли Да-ын','f'],['fs-content','Контент',0,'Квон Ын-би','f'],['fs-copywriter','Копирайтер',0,'Мун Чэ-вон','f']]},
+  ['fs-head-smm','Руководитель SMM',1,'Ли Да-ын','f','Рук. SMM'],['fs-content','Контент-мейкер',0,'Квон Ын-би','f','Контент'],['fs-copywriter','Копирайтер',0,'Мун Чэ-вон','f','Копирайтер']]},
  {id:'sales',name:'Продажи · Direct',color:'#FF7A45',floor:'wood',fc:'#8E5F37',deco:'chart',about:'Ответы продавцам-лидам в Direct',agents:[
-  ['fs-head-sales','Руководитель',1,'Чан Ки-ён','m'],['fs-direct','Direct',0,'Ю Джи-мин','f']]},
+  ['fs-head-sales','Руководитель продаж',1,'Чан Ки-ён','m','Рук. продаж'],['fs-direct','Менеджер Direct',0,'Ю Джи-мин','f','Direct']]},
  {id:'growth',name:'Рост FullSell',color:'#A6E22E',floor:'carpet',fc:'#3C6E4A',deco:'map',about:'Поиск клиентов, бренд, предложения',agents:[
-  ['fs-head-growth','Руководитель',1,'Ан Со-ра','f'],['fs-brand','Бренд',0,'Пак Мин-джи','f'],['fs-leadgen','Лидген',0,'Им Хён-у','m'],['fs-b2b-sales','B2B',0,'Сон Ха-на','f']]}
+  ['fs-head-growth','Руководитель роста',1,'Ан Со-ра','f','Рук. роста'],['fs-brand','Бренд-менеджер',0,'Пак Мин-джи','f','Бренд'],['fs-leadgen','Лидогенератор',0,'Им Хён-у','m','Лидген'],['fs-b2b-sales','Менеджер B2B',0,'Сон Ха-на','f','B2B']]}
 ]};
 const STATE_RU={working:'работает',meeting:'передаёт задачу',waiting:'ждёт данных',idle:'свободен'};
 const STATE_C={working:'#3DDC97',meeting:'#4DA3FF',waiting:'#FFB547',idle:'#77758F'};
@@ -293,10 +293,10 @@ function roomGeo(i){const c=i%4,top=i<4;const ix=(1+c*10)*T,iy=top?32:240;
 function build(){
  floor.depts.forEach((d,i)=>{const rm=Object.assign(roomGeo(i),{dept:d});rooms.push(rm);
   const n=d.agents.length,cols=n>4?3:2,rowsN=Math.ceil(n/cols);
-  d.agents.forEach(([id,role,head,name,sex],j)=>{const c=j%cols,r=Math.floor(j/cols),inRow=Math.min(cols,n-r*cols);
+  d.agents.forEach(([id,role,head,name,sex,shortR],j)=>{const c=j%cols,r=Math.floor(j/cols),inRow=Math.min(cols,n-r*cols);
    const xs=inRow===1?[72]:inRow===2?[38,106]:[24,72,120];
    const desk={x:rm.ix+xs[c],y:rm.iy+(rowsN===1?66:r?104:38),w:i===0?44:32};
-   const a={id,role,name,head:!!head,dept:d,room:rm,atRoom:rm,desk,x:desk.x,y:desk.y+4,path:[],state:'idle',task:'',bubble:'',bubbleUntil:0,walk:0,dir:'down',
+   const a={id,role,short:shortR,name,head:!!head,dept:d,room:rm,atRoom:rm,desk,x:desk.x,y:desk.y+4,path:[],state:'idle',task:'',bubble:'',bubbleUntil:0,walk:0,dir:'down',
     plan:performance.now()+Math.random()*3000,away:false};
    a.look=lookFor(id,sex,d,head,j);agents.push(a)})});
  lounge=Object.assign(roomGeo(7),{lounge:true});
@@ -425,9 +425,9 @@ function overlay(t){o.clearRect(0,0,WW,WH);
   if(hoverRoom===rm){o.strokeStyle=c;o.lineWidth=1;o.shadowColor=c;o.shadowBlur=6;o.strokeRect(rm.ix+.5,rm.iy-23.5,rm.iw-1,rm.ih+23);o.shadowBlur=0}
  });
  agents.forEach(a=>{const seated=!a.away&&!a.path.length,hp=headPos(a);
-  if(seated){o.textAlign='center';o.font=`700 5.2px ${F}`;o.fillStyle='rgba(10,10,20,.75)';const nm=first(a.name),w=o.measureText(nm).width+6;o.fillRect(a.desk.x-w/2,a.desk.y+19,w,8);
+  if(seated){o.textAlign='center';o.font=`700 5.2px ${F}`;o.fillStyle='rgba(10,10,20,.75)';const nm=a.short,w=o.measureText(nm).width+6;o.fillRect(a.desk.x-w/2,a.desk.y+19,w,8);
    o.fillStyle='#fff';o.fillText(nm,a.desk.x,a.desk.y+25)}
-  else{o.textAlign='center';o.font=`700 4.8px ${F}`;const nm=first(a.name),w=o.measureText(nm).width+6;o.fillStyle='rgba(10,10,20,.75)';o.fillRect(a.x-w/2,a.y+3,w,7);o.fillStyle='#fff';o.fillText(nm,a.x,a.y+8.4)}
+  else{o.textAlign='center';o.font=`700 4.8px ${F}`;const nm=a.short,w=o.measureText(nm).width+6;o.fillStyle='rgba(10,10,20,.75)';o.fillRect(a.x-w/2,a.y+3,w,7);o.fillStyle='#fff';o.fillText(nm,a.x,a.y+8.4)}
   if(a.state!=='idle'){const c=STATE_C[a.state],pulse=a.state==='working'?1:.5+.5*Math.sin(t/250);o.globalAlpha=pulse;o.fillStyle=c;o.shadowColor=c;o.shadowBlur=4;o.fillRect(hp.x+6,hp.y-1,3,3);o.shadowBlur=0;o.globalAlpha=1}
   if(a.head){o.fillStyle='#FFD25C';o.font=`700 5px ${F}`;o.textAlign='center';o.fillText('★',hp.x-7,hp.y+2)}
   if(hoverAgent===a){o.strokeStyle='#fff';o.lineWidth=.6;o.strokeRect(hp.x-10.5,hp.y-.5,21,27)}
@@ -464,7 +464,7 @@ async function loadStatus(){
 }
 function applyStatus(list){const ev=[];
  list.forEach((s,i)=>{const d=floor.depts[i];(s.agents||[]).forEach(x=>{const a=agents.find(a=>a.id===x.id);if(a){a.state=STATE_RU[x.state]?x.state:'idle';a.task=x.task||''}});
-  (s.events||[]).forEach(e=>{const a=agents.find(a=>a.id===e.agent);ev.push({t:e.t,a,who:a?first(a.name):e.agent,dept:d,text:e.text})})});
+  (s.events||[]).forEach(e=>{const a=agents.find(a=>a.id===e.agent);ev.push({t:e.t,a,who:a?a.role:e.agent,dept:d,text:e.text})})});
  events=ev.sort((p,q)=>q.t<p.t?-1:1).slice(0,12);renderFeed();renderDepts();refreshChrome()}
 async function loadDesk(){
  if(!getKey()||demo){refreshChrome();return}
@@ -496,9 +496,9 @@ const deptHead=d=>agents.find(a=>a.dept===d&&a.head)||agents.find(a=>a.dept===d)
 function renderDepts(){const el=$('depts');
  el.innerHTML=floor.depts.map(d=>{const h=deptHead(d),crew=agents.filter(a=>a.dept===d),mine=openTasks.filter(t=>t.meta.dept===d.id),own=mine.filter(t=>t.meta.from==='owner').length,
   ap=pending().filter(a=>a.meta.dept===d.id).length,working=crew.filter(a=>a.state==='working').length;
-  const stt=h&&h.state!=='idle'&&h.task?`${first(h.name)}: ${h.task}`:(working?`${working} в работе`:d.about);
+  const stt=h&&h.state!=='idle'&&h.task?`${h.short}: ${h.task}`:(working?`${working} в работе`:d.about);
   return`<button class="dc" style="--c:${d.color}" data-d="${d.id}"><h3>${esc(d.name)}</h3><div class="st">${esc(stt)}</div>
-  <div class="row"><div class="stack">${crew.map(a=>`<img class="px" src="${avatarURL(a)}" alt="" title="${esc(a.name)} · ${STATE_RU[a.state]}" style="--sc:${STATE_C[a.state]}">`).join('')}</div>
+  <div class="row"><div class="stack">${crew.map(a=>`<img class="px" src="${avatarURL(a)}" alt="" title="${esc(a.role)} · ${STATE_RU[a.state]}" style="--sc:${STATE_C[a.state]}">`).join('')}</div>
   <div class="tags">${mine.length?`<span class="tag">${mine.length} в очереди</span>`:''}${own?`<span class="tag me">${own} от вас</span>`:''}${ap?`<span class="tag hi">${ap} ждут</span>`:''}</div></div></button>`}).join('');
  el.querySelectorAll('.dc').forEach(b=>b.onclick=()=>openDept(floor.depts.find(d=>d.id===b.dataset.d)))}
 function renderFeed(){$('feed').innerHTML=events.length?events.map(e=>`<div class="fe">${e.a?`<img class="px" src="${avatarURL(e.a)}" alt="">`:''}<time>${fmtT(e.t)}</time><div><b style="color:${e.dept.color}">${esc(e.who)}</b> · ${esc(e.text)}</div></div>`).join(''):'<div class="fe" style="color:var(--muted)">Событий пока нет.</div>'}
@@ -511,7 +511,7 @@ function openDept(d){curDept=d;curTab='tasks';renderDrawer();openDrawer();setTim
 function openProfile(a){
  $('prof').innerHTML=`<div class="ph" style="background:linear-gradient(180deg,${rgba(a.dept.color,.45)},${rgba(a.dept.color,.12)})"><img class="px" src="${avatarURL(a,true)}" alt=""></div><div class="pb">
   <span class="tag" style="background:${a.dept.color};color:#14121C;font-weight:800">${esc(a.dept.name)}</span>
-  <h2>${esc(a.name)}${a.head?' <span style="color:#FFD25C">★</span>':''}</h2><div style="color:var(--muted)">${esc(a.role)} · <span style="color:${STATE_C[a.state]}">${STATE_RU[a.state]}</span></div>
+  <h2>${esc(a.role)}${a.head?' <span style="color:#FFD25C">★</span>':''}</h2><div style="color:var(--muted)"><span style="color:${STATE_C[a.state]}">${STATE_RU[a.state]}</span></div>
   ${a.task?`<div class="task" style="margin-top:12px"><p>${esc(a.task)}</p></div>`:''}
   <div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end"><button class="btn" id="pClose">Закрыть</button><button class="btn pri" id="pTask">Дать задание отделу</button></div></div>`;
  $('profModal').classList.add('on');$('pClose').onclick=()=>$('profModal').classList.remove('on');
@@ -522,7 +522,7 @@ function renderDrawer(){if(!curDept||curDept==='inbox')return;const d=curDept,cr
  $('drawer').style.setProperty('--c',d.color);
  $('dh').innerHTML=`<div class="row1"><h2>${esc(d.name)}</h2><button class="close" id="dclose" aria-label="Закрыть">×</button></div>
   <div style="font-size:13px;color:var(--muted);margin-top:3px">${esc(d.about)}</div>
-  <div class="crew">${crew.map(a=>`<button data-a="${a.id}" title="${esc(a.task)}" style="--sc:${STATE_C[a.state]}"><img class="px" src="${avatarURL(a)}" alt="">${esc(first(a.name))}${a.head?' ★':''}</button>`).join('')}</div>
+  <div class="crew">${crew.map(a=>`<button data-a="${a.id}" title="${esc(a.task)}" style="--sc:${STATE_C[a.state]}"><img class="px" src="${avatarURL(a)}" alt="">${esc(a.short)}${a.head?' ★':''}</button>`).join('')}</div>
   <div class="tabs">${[['tasks','Задания'],['report','Отчёт'],['crew','Кто чем занят']].map(([k,v])=>`<button data-t="${k}" class="${curTab===k?'on':''}">${v}</button>`).join('')}</div>`;
  $('dclose').onclick=closeDrawer;$('dh').querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{curTab=b.dataset.t;renderDrawer()});
  $('dh').querySelectorAll('.crew button').forEach(b=>b.onclick=()=>openProfile(agents.find(a=>a.id===b.dataset.a)));
@@ -530,7 +530,7 @@ function renderDrawer(){if(!curDept||curDept==='inbox')return;const d=curDept,cr
  if(curTab==='tasks'){
   const mine=openTasks.filter(t=>t.meta.dept===d.id).sort((a,b)=>(a.meta.from==='owner'?0:1)-(b.meta.from==='owner'?0:1)||(a.meta.priority==='high'?0:1)-(b.meta.priority==='high'?0:1));
   const done=doneTasks.filter(t=>t.meta.dept===d.id).slice(0,8);const h=deptHead(d);
-  db.innerHTML=`<div class="composer"><textarea id="taskText" placeholder="Задание для ${esc(first(h.name))} и команды: что сделать, для какого магазина, какой нужен результат"></textarea>
+  db.innerHTML=`<div class="composer"><textarea id="taskText" placeholder="Задание отделу: что сделать, для какого магазина, какой нужен результат"></textarea>
    <div class="bar"><div class="seg" id="prio"><button data-p="high" class="${prio==='high'?'on':''}">Срочно</button><button data-p="normal" class="${prio==='normal'?'on':''}">Обычно</button></div>
    <button class="btn pri" id="taskSend">Отправить</button></div></div>
    <div class="hint">Отдел возьмёт задание первым в ближайший запуск. Ctrl+Enter — отправить.</div>
@@ -549,7 +549,7 @@ function renderDrawer(){if(!curDept||curDept==='inbox')return;const d=curDept,cr
   if(!reportDate){reportCache[d.id]='';return showReport('')}
   ghRaw(`reports/${floor.id}/${reportDate}/${d.id}.md`).then(t=>{reportCache[d.id]=t}).catch(()=>{reportCache[d.id]=''}).then(()=>{if(curDept===d&&curTab==='report')showReport(reportCache[d.id])});
  }else{
-  db.innerHTML=crew.map(a=>`<div class="task" style="--sc:${STATE_C[a.state]}"><div class="who"><img class="px" src="${avatarURL(a)}" alt=""><div><b>${esc(a.name)}</b>${a.head?' <span style="color:#FFD25C">★</span>':''}<div style="font-size:13px;color:var(--muted)">${esc(a.role)} · <span style="color:${STATE_C[a.state]}">${STATE_RU[a.state]}</span></div></div></div>${a.task?`<div class="res">${esc(a.task)}</div>`:''}</div>`).join('');
+  db.innerHTML=crew.map(a=>`<div class="task" style="--sc:${STATE_C[a.state]}"><div class="who"><img class="px" src="${avatarURL(a)}" alt=""><div><b>${esc(a.role)}</b>${a.head?' <span style="color:#FFD25C">★</span>':''}<div style="font-size:13px;color:var(--muted)"><span style="color:${STATE_C[a.state]}">${STATE_RU[a.state]}</span></div></div></div>${a.task?`<div class="res">${esc(a.task)}</div>`:''}</div>`).join('');
  }
 }
 function showReport(t){$('db').innerHTML=t?`<div class="hint" style="margin:0 2px 8px">Отчёт за ${esc(reportDate)}</div><div class="md">${md(t)}</div>`:`<div class="empty">За ${esc(reportDate||'сегодня')} отчёта нет</div>`}
@@ -570,7 +570,7 @@ function renderInbox(){const list=pending();
  $('dclose').onclick=closeDrawer;
  if(demo||!getKey()){$('db').innerHTML='<div class="empty">Нужен ключ (⚙)</div>';return}
  $('db').innerHTML=list.length?list.map((a,i)=>{const d=deptOf(a.meta.dept),h=d&&deptHead(d),tm=/^#+\s+(.+)$/m.exec(a.body),title=tm?tm[1]:a.name.replace(/\.md$/,'').replace(/^\d{4}-\d\d-\d\d-/,'');
-  return`<div class="ap">${h?`<div class="who" style="--sc:${d.color}"><img class="px" src="${avatarURL(h)}" alt="" style="width:38px;height:38px"><div><b>${esc(first(h.name))}</b><div style="font-size:12.5px;color:${d.color}">${esc(d.name)}${a.meta.type?' · '+esc(a.meta.type):''}</div></div></div>`:''}
+  return`<div class="ap">${h?`<div class="who" style="--sc:${d.color}"><img class="px" src="${avatarURL(h)}" alt="" style="width:38px;height:38px"><div><b>${esc(h.role)}</b><div style="font-size:12.5px;color:${d.color}">${esc(d.name)}${a.meta.type?' · '+esc(a.meta.type):''}</div></div></div>`:''}
    <h3>${esc(title)}</h3><details><summary>Открыть полностью</summary><div class="md" style="margin-top:6px">${md(tm?a.body.replace(tm[0],''):a.body)}</div></details>
    <textarea data-c="${i}" placeholder="Комментарий (для «На доработку» обязательно)"></textarea>
    <div class="acts"><button class="btn ok" data-a="${i}" data-v="approved">Одобрить</button><button class="btn" data-a="${i}" data-v="changes">На доработку</button><button class="btn no" data-a="${i}" data-v="rejected">Отклонить</button></div></div>`}).join(''):'<div class="empty">Всё решено 👍</div>';
