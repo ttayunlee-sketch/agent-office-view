@@ -226,55 +226,82 @@ const floor=FLOOR;let rooms=[],agents=[],lounge,events=[],demo=true,openTasks=[]
 let curDept=null,curTab='tasks',prio='high';
 const R=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x|0,y|0,w|0,h|0)};
 
-/* ---- внешность ---- */
-const SKIN=['#F7D7C4','#F1C6A8','#F5CDB0','#E2B08C','#EBC0A0'];
-const HAIR_F=['#1E1B24','#3B2A22','#6B4630','#D9B26A','#E58BB0','#232A45','#8C5A3C','#A8442E'];
-const HAIR_M=['#1E1B24','#2B2420','#4A3426','#8C8C9A','#232A45','#5B3A26'];
-const PANTS=['#2B2F45','#3F5A8A','#3D3A5C','#4A3B2E','#27303F'];
+/* ---- внешность (аниме) ---- */
+const SKIN=['#FFE3D3','#FCD9C4','#F8D0B8','#F3C6AA','#FFE9DC'];
+const HAIR_F=['#F28CC6','#B88CFF','#5BA8FF','#F2F0FA','#FFB547','#5FD3B0','#2B2440','#E8D27A','#FF7A8A'];
+const HAIR_M=['#3C4BB8','#2B2440','#D9DCE8','#C83B4B','#45B39A','#F0A33A','#7A5CD6'];
+const IRIS=['#3B6FE0','#8A4FD1','#2E9E6A','#D0394B','#C77A2E','#2BA5C9','#E0559A'];
+const PANTS=['#2B2F45','#3F5A8A','#3D3A5C','#27303F','#5A3E6E'];
 function lookFor(id,sex,dept,head,i){const h=hash(id);
- return{skin:SKIN[h%SKIN.length],hair:(sex==='f'?HAIR_F:HAIR_M)[(h>>3)%(sex==='f'?HAIR_F.length:HAIR_M.length)],
-  style:sex==='f'?[1,4,2,1,4][i%5]:[0,3,0,3][i%4],shirt:head?'#2B2F45':dept.color,tie:dept.color,head,
+ const HP=sex==='f'?HAIR_F:HAIR_M;
+ const gi=lookFor.n=(lookFor.n||0)+1;
+ return{skin:SKIN[h%SKIN.length],hair:HP[(gi*4+(sex==='f'?1:0))%HP.length],iris:IRIS[(gi*3)%IRIS.length],
+  style:sex==='f'?[1,2,4,1,2,4][i%6]:[0,3,0,3][i%4],ahoge:(h>>9)%3===0,shirt:head?'#2B2F45':dept.color,tie:dept.color,head,
   pants:PANTS[(h>>5)%PANTS.length],sex}}
 
-/* ---- спрайт 16x24 ---- */
+/* ---- спрайт 16x24, аниме-чиби ---- */
 const sprCache=new Map();
 function sprite(a,dir,frame,mode,blink){
  const key=a.id+dir+frame+mode+(blink?1:0);if(sprCache.has(key))return sprCache.get(key);
  const L=a.look,b=document.createElement('canvas');b.width=16;b.height=24;const p=b.getContext('2d');const P=(x,y,w,h,c)=>R(p,x,y,w,h,c);
- const sit=mode==='sit'||mode==='type',eye='#231C2B',sh=L.shirt,hair=L.hair,sk=L.skin;
- if(dir==='side'){
-  if(!sit){if(frame===0){P(6,18,4,4,L.pants);P(6,22,5,2,'#1C1A24')}else{P(4,18,3,4,L.pants);P(9,18,3,4,L.pants);P(3,22,4,2,'#1C1A24');P(9,22,4,2,'#1C1A24')}}
-  P(4,12,8,7,sh);P(4,18,8,1,shade(sh.startsWith('#')?sh:'#2B2F45',-.3));
-  const ax=frame===1?6:frame===2?8:7;P(ax,13,3,5,shade(sh,-.12));P(ax,18,3,1,sk);
-  P(7,11,2,1,shade(sk,-.12));P(4,3,9,9,sk);P(13,7,1,2,sk);
-  if(blink)P(10,8,2,1,eye);else{P(10,7,2,2,eye);P(10,7,1,1,'#fff')}
-  P(10,10,2,1,'#B5584F');
-  P(4,1,9,3,hair);P(3,2,4,7,hair);
-  if(L.style===1)P(3,2,4,11,hair);if(L.style===4)P(3,2,4,9,hair);if(L.style===2){P(1,2,3,3,hair)}if(L.style===3){P(5,0,2,1,hair);P(8,0,2,1,hair);P(11,1,2,1,hair)}
-  if(L.head){P(10,12,2,2,'#F2F2F2')}
- }else{
-  if(!sit){const lf=frame===1?-1:0,rf=frame===2?-1:0;P(4,18+lf,3,4,L.pants);P(9,18+rf,3,4,L.pants);P(4,22+lf,3,2,'#1C1A24');P(9,22+rf,3,2,'#1C1A24')}
-  P(3,12,10,7,sh);P(3,18,10,1,shade(sh,-.3));
-  if(dir==='down'){if(L.head){P(6,12,4,2,'#F2F2F2');P(7,13,2,5,L.tie)}else P(6,12,4,1,shade(sh,.35))}
-  const la=mode==='walk'?(frame===1?1:frame===2?-1:0):0;
-  if(mode==='type'){P(1,13,2,4,shade(sh,-.12));P(13,13,2,4,shade(sh,-.12))}
-  else{P(1,13+la,2,5,shade(sh,-.12));P(13,13-la,2,5,shade(sh,-.12));P(1,18+la,2,1,sk);P(13,18-la,2,1,sk)}
-  P(7,11,2,1,shade(sk,-.12));P(3,3,10,9,sk);P(3,11,10,1,shade(sk,-.07));
-  if(dir==='down'){
-   if(blink){P(5,8,2,1,eye);P(9,8,2,1,eye)}else{P(5,7,2,2,eye);P(9,7,2,2,eye);P(5,7,1,1,'#fff');P(9,7,1,1,'#fff')}
-   P(4,9,1,1,'#F29A9A');P(11,9,1,1,'#F29A9A');P(7,10,2,1,'#B5584F');
-   switch(L.style){
-    case 0:P(3,1,10,3,hair);P(2,2,1,4,hair);P(13,2,1,4,hair);P(3,4,4,1,hair);P(9,4,4,1,hair);P(3,5,1,2,hair);P(12,5,1,2,hair);break;
-    case 1:P(3,1,10,4,hair);P(2,2,2,12,hair);P(12,2,2,12,hair);P(3,5,2,2,hair);P(11,5,2,2,hair);break;
-    case 2:P(6,0,4,2,hair);P(3,2,10,2,hair);P(3,4,10,1,hair);P(2,3,1,5,hair);P(13,3,1,5,hair);P(4,5,2,1,hair);P(10,5,2,1,hair);break;
-    case 3:P(3,2,10,2,hair);P(3,1,2,1,hair);P(6,0,2,2,hair);P(9,1,2,1,hair);P(11,0,2,2,hair);P(3,4,3,1,hair);P(7,4,2,1,hair);P(10,4,3,1,hair);P(2,3,1,3,hair);P(13,3,1,3,hair);break;
-    case 4:P(3,1,10,3,hair);P(2,2,2,9,hair);P(12,2,2,9,hair);P(3,4,10,1,hair);P(3,5,3,1,hair);P(10,5,3,1,hair);break;
-   }
-  }else{
-   P(3,1,10,9,hair);P(2,2,1,6,hair);P(13,2,1,6,hair);
-   if(L.style===1){P(2,2,12,12,hair)}if(L.style===4){P(2,2,12,9,hair)}if(L.style===2)P(6,0,4,2,hair);if(L.style===3){P(6,0,2,1,hair);P(11,0,2,1,hair)}
-  }
+ const sit=mode==='sit'||mode==='type',sh=L.shirt,hr=L.hair,hd=shade(hr,-.28),hl=shade(hr,.35),sk=L.skin,lash='#1E1630';
+ const shoe='#1C1A24';
+ // волосы сзади
+ if(dir!=='up'){
+  if(L.style===1)P(1,4,14,dir==='side'?12:13,hd);
+  if(L.style===4)P(1,4,14,8,hd);
+  if(L.style===2&&dir==='down'){P(0,5,2,10,hr);P(14,5,2,10,hr);P(0,14,2,1,hd);P(14,14,2,1,hd);P(1,5,1,1,'#FF5C8A');P(14,5,1,1,'#FF5C8A')}
  }
+ // ноги
+ if(!sit){
+  if(dir==='side'){if(frame===0){P(6,19,3,3,L.pants);P(6,22,4,2,shoe)}else{P(4,19,3,3,L.pants);P(9,19,3,3,L.pants);P(3,22,4,2,shoe);P(9,22,4,2,shoe)}}
+  else{const lf=frame===1?-1:0,rf=frame===2?-1:0;P(5,19+lf,2,3,L.pants);P(9,19+rf,2,3,L.pants);P(5,22+lf,3,2,shoe);P(8,22+rf,3,2,shoe)}
+ }
+ // тело
+ if(dir==='side'){P(5,13,7,7,sh);P(5,19,7,1,shade(sh,-.3));const ax=frame===1?6:frame===2?8:7;P(ax,14,2,4,shade(sh,-.15));P(ax,18,2,1,sk)}
+ else{
+  P(4,13,8,7,sh);P(4,19,8,1,shade(sh,-.3));
+  if(dir==='down'){if(L.head){P(6,13,4,2,'#F4F4F8');P(7,14,2,4,L.tie)}else{P(6,13,4,1,'#F4F4F8');P(7,14,2,1,shade(sh,.4))}}
+  const la=mode==='walk'?(frame===1?1:frame===2?-1:0):0;
+  if(mode==='type'){P(2,14,2,4,shade(sh,-.15));P(12,14,2,4,shade(sh,-.15))}
+  else{P(2,14+la,2,4,shade(sh,-.15));P(12,14-la,2,4,shade(sh,-.15));P(2,18+la,2,1,sk);P(12,18-la,2,1,sk)}
+ }
+ // голова (большая)
+ if(dir==='side'){
+  P(3,3,11,10,sk);P(4,13,9,0,sk);P(13,8,1,2,sk);
+  if(blink)P(10,9,3,1,lash);else{P(10,7,3,1,lash);P(10,8,3,2,L.iris);P(11,8,1,1,'#fff');P(10,9,1,1,shade(L.iris,-.35))}
+  P(11,11,2,1,'#E8788A');P(9,10,2,1,'rgba(255,120,150,.45)');
+  // волосы
+  P(3,1,11,3,hr);P(2,2,6,9,hr);P(4,1,6,1,hl);P(8,4,6,1,hr);P(12,4,2,2,hr);P(10,4,1,2,hr);
+  if(L.style===1)P(2,2,5,12,hr);if(L.style===4)P(2,2,5,9,hr);if(L.style===2){P(0,3,3,9,hr)}
+  if(L.style===0||L.style===3){P(4,0,2,1,hr);P(8,0,2,1,hr);P(12,1,2,1,hr)}
+ }else if(dir==='down'){
+  P(2,3,12,10,sk);P(3,13,10,0,sk);P(2,12,12,1,shade(sk,-.06));
+  // глаза
+  if(blink){P(3,9,3,1,lash);P(10,9,3,1,lash)}
+  else{
+   P(3,7,3,1,lash);P(10,7,3,1,lash);
+   P(3,8,3,2,L.iris);P(10,8,3,2,L.iris);P(3,9,3,1,shade(L.iris,-.35));P(10,9,3,1,shade(L.iris,-.35));
+   P(3,8,1,1,'#fff');P(10,8,1,1,'#fff');P(5,9,1,1,shade(L.iris,.45));P(12,9,1,1,shade(L.iris,.45));
+   if(L.sex==='f'){P(2,7,1,1,lash);P(13,7,1,1,lash)}
+  }
+  P(2,10,2,1,'rgba(255,120,150,.5)');P(12,10,2,1,'rgba(255,120,150,.5)');
+  P(7,11,2,1,'#E8788A');
+  // волосы: макушка, блик, острая чёлка
+  P(2,1,12,3,hr);P(3,0,10,1,hr);P(1,2,1,6,hr);P(14,2,1,6,hr);
+  P(4,1,3,1,hl);P(10,1,2,1,hl);
+  P(2,4,12,1,hr);P(2,5,2,2,hr);P(5,5,2,1,hr);P(6,5,1,2,hr);P(9,5,2,1,hr);P(9,5,1,2,hr);P(12,5,2,2,hr);P(7,5,2,1,hd);
+  P(1,7,1,4,hr);P(14,7,1,4,hr);
+  if(L.style===0){P(2,-0,2,1,hr);P(1,1,1,1,hr);P(14,1,1,1,hr)}
+  if(L.style===3){P(1,0,2,1,hr);P(13,0,2,1,hr);P(5,6,2,1,hr)}
+  if(L.style===4){P(1,7,2,5,hr);P(13,7,2,5,hr)}
+  if(L.style===1){P(1,7,2,8,hr);P(13,7,2,8,hr)}
+ }else{ // вид сзади
+  P(2,3,12,10,sk);
+  P(2,0,12,12,hr);P(3,0,10,1,hr);P(1,2,1,8,hr);P(14,2,1,8,hr);P(4,2,3,1,hl);P(9,3,3,1,hl);P(2,11,12,1,hd);
+  if(L.style===1)P(1,4,14,12,hr);if(L.style===4)P(1,4,14,8,hr);if(L.style===2){P(0,5,2,10,hr);P(14,5,2,10,hr)}
+ }
+ if(L.ahoge&&dir!=='up'){P(8,-0,1,1,hr);P(9,0,1,1,hr)}
  // контур
  const t=document.createElement('canvas');t.width=16;t.height=24;const tc=t.getContext('2d');tc.drawImage(b,0,0);tc.globalCompositeOperation='source-in';tc.fillStyle='#14121C';tc.fillRect(0,0,16,24);
  const c=document.createElement('canvas');c.width=18;c.height=26;const cc=c.getContext('2d');
